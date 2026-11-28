@@ -84,8 +84,8 @@ TERMS = {
     + (
         " Some data contain third-party content, which may not be used without the third "
         "party's consent: the tables name these columns' sources as ASX (the BABs/NCDs), "
-        "FENICS (the OIS) and WM/Reuters (A$1=USD). Its licence default is served, not kept "
-        "(ruling 132): the plugin pulls it only when wanted and keeps none of its columns; "
+        "FENICS (the OIS) and WM/Reuters (A$1=USD). Its licence default is served, not kept"
+        ": the plugin pulls it only when wanted and keeps none of its columns; "
         "whether the lake keeps its rows is the deployment admin's licence to set."
     ),
 }

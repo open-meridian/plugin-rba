@@ -1,42 +1,41 @@
 # meridian-rba
 
-The Reserve Bank of Australia's public rates for
-[Open Meridian](https://open-meridian.com): an Open Meridian plugin that puts
-the cash rate, the Australian Government bond yields, the zero-coupon curve
-and the RBA's daily exchange rates into a deployment's lake. It reads the
-RBA's statistical tables F1, F2, F17 and F11.1, and holds the `data` role, a
-data plugin. This is release 0.1.0, a draft for the product owner. How to
-set it up and use it is in [docs/](docs/README.md).
+The Reserve Bank of Australia's public rates for [Open
+Meridian](https://open-meridian.com): an Open Meridian plugin that puts the
+cash rate, the Australian Government bond yields, the zero-coupon curve and
+the RBA's daily exchange rates into a deployment's lake. It reads the RBA's
+statistical tables F1, F2, F17 and F11.1, and holds the `data` role, a data
+plugin. This is release 0.1.0. How to set it up and use it is in
+[docs/](docs/README.md).
 
 It is built on the SDK it pins, `open-meridian==0.37.1` (contract 30).
 
 ## What it records
 
-- **`<instance>:rba_rates`** (pushed as published, and pulled): the Cash
-  Rate Target and the Interbank Overnight Cash Rate, each a `fixing`, the
-  cash rate with its volume and number of transactions; the Cash Rate Total
-  Return Index, an index level, 04-Jan-2011 = 100. Actual/365 simple, the
-  plugin's statement: the RBA states per cent.
-- **`<instance>:rba_curves`** (pushed and pulled): F2's Australian
-  Government bond yields, interpolated, at 2, 3, 5 and 10 years, each a
-  `par_yield` (semi-annual, the plugin's statement); F17's zero-coupon
-  yields at 3 months to 10 years every quarter, each a `zero`, continuously
-  compounded -- the plugin's statement, read from the RBA's own discount
-  factors.
-- **`<instance>:rba_fx`** (pushed and pulled): each currency's daily rate
-  the RBA states as its own, "A$1=<code>", the price of the Australian
-  dollar's cash instrument in that currency, never inverted.
-- **`<instance>:rba_restricted`** (pulled only, served, not kept): the
-  columns the tables name as a third party's -- F1's BABs/NCDs (ASX) and OIS
-  (FENICS), F11.1's A$1=USD (WM/Reuters).
+- **`<instance>:rba_rates`** (pushed as published, and pulled): the Cash Rate
+  Target and the Interbank Overnight Cash Rate, each a `fixing`, the cash rate
+  with its volume and number of transactions; the Cash Rate Total Return
+  Index, an index level, 04-Jan-2011 = 100. Actual/365 simple, the plugin's
+  statement: the RBA states per cent.
+- **`<instance>:rba_curves`** (pushed and pulled): F2's Australian Government
+  bond yields, interpolated, at 2, 3, 5 and 10 years, each a `par_yield`
+  (semi-annual, the plugin's statement); F17's zero-coupon yields at 3 months
+  to 10 years every quarter, each a `zero`, continuously compounded -- the
+  plugin's statement, read from the RBA's own discount factors.
+- **`<instance>:rba_fx`** (pushed and pulled): each currency's daily rate the
+  RBA states as its own, "A$1=<code>", the price of the Australian dollar's
+  cash instrument in that currency, never inverted.
+- **`<instance>:rba_restricted`** (pulled only, served, not kept): the columns
+  the tables name as a third party's -- F1's BABs/NCDs (ASX) and OIS (FENICS),
+  F11.1's A$1=USD (WM/Reuters).
 - **Records:** each is asked of the deployment by the RBA's title for it at
-  `rba` (`rba:Cash Rate Target`); the platform seeds none yet, so each is
+  `rba` (`rba:Cash Rate Target`); one the deployment does not hold yet is
   reported missing, never minted, and its rates wait. The Australian dollar
   resolves by its ISO 4217 code.
 - **Not presented:** the indexed bond's real yield, the 0-year zero-coupon
-  yield, F17's forward rates (ruling 131), the Trade-weighted Index, the
-  SDR, the Treasury Note yields, the cash rate's daily high and low. No
-  published time is recorded: the RBA states none on a value.
+  yield, F17's forward rates, the Trade-weighted Index, the SDR, the Treasury
+  Note yields, the cash rate's daily high and low. No published time is
+  recorded: the RBA states none on a value.
 
 ## Served, not kept
 
