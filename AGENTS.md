@@ -2,7 +2,7 @@
 
 The Reserve Bank of Australia's cash rate, government bond and zero-coupon
 yields and exchange rates as an Open Meridian data plugin, in Python on the
-open-meridian SDK (0.36.0, contract 30). Its one role is `data`. It is the
+open-meridian SDK (0.38.0, contract 31). Its one role is `data`. It is the
 RBA's data plugin in Tier 1 of the approved build order (the product owner,
 items 128, 130, 132, 140 and 143, 2026-11-19).
 
