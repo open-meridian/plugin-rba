@@ -2,6 +2,8 @@
 
 ## 0.1.0
 
+SDK 0.38.0, contract 31: runs on a core of contract 31, which refuses older plugins.
+
 On open-meridian 0.36.0, contract 30. The cash rate, F2's yields as par
 yields, F17's zero curve and FX, the third parties' columns their own dataset,
 served, not kept.
